@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.S Infinity</title>
+    <link rel="icon" type="image/png" href="img/mini logo secundario.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="img/LOGO PRINCIPAL SITE.png" alt="Logo da Empresa" class="logo">
+        </div>
+        
+        <nav class="categorias">
+            <button onclick="filtrarProdutos('todos')">Todos</button>
+            <button onclick="filtrarProdutos('futebol')">Futsal/Futebol</button>
+            <button onclick="filtrarProdutos('volei')">Vôlei</button>
+            <button onclick="filtrarProdutos('basquete')">Basquete</button>
+            <button onclick="filtrarProdutos('atletismo')">Atletismo</button>
+        </nav>
+
+        <div class="carrinho-topo">
+            <button onclick="abrirCarrinho()">🛒 Ver Carrinho (<span id="contador-carrinho">0</span>)</button>
+        </div>
+    </header>
+
+    <section class="carrossel">
+        <div class="carrossel-container">
+            <div class="slide active">
+                <img src="img/ESTRELAS DA COPA.png" width="70%" height="80%" alt="Promoção 1">
+            </div>
+            <div class="slide">
+                <img src="img/COLECAO EVANGELION.png" width="70%" height="80%" alt="Promoção 2">
+            </div>
+            <div class="slide">
+                <img src="img/imagem promocional 2.png" width="70%" height="80%" alt="Promoção 3">
+            </div>
+        </div>
+        <button class="seta esquerda" onclick="mudarSlide(-1)">&#10094;</button>
+        <button class="seta direita" onclick="mudarSlide(1)">&#10095;</button>
+    </section>
+
+    <main>
+        <h2>Nossos Produtos</h2>
+        <div class="vitrine" id="vitrine-produtos">
+            </div>
+    </main>
+
+    <div id="modal-produto" class="modal">
+        <div class="modal-conteudo">
+            <span class="fechar" onclick="fecharModal()">&times;</span>
+            <div class="modal-detalhes">
+                <img id="modal-img" src="" alt="">
+                <div class="modal-info">
+                    <h3 id="modal-nome"></h3>
+                    <p id="modal-desc" class="descricao"></p>
+                    <p id="modal-frete" class="frete">🚚 Frete: R$ 15,00 (Grátis para Sul e Sudeste)</p>
+                    <p id="modal-preco" class="preco"></p>
+                    <button id="btn-adicionar-carrinho">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-carrinho" class="modal">
+        <div class="modal-conteudo">
+            <span class="fechar" onclick="fecharCarrinho()">&times;</span>
+            <h3>Seu Carrinho</h3>
+            <div id="itens-carrinho">
+                </div>
+            <hr>
+            <div class="total-carrinho">
+                <p>Total: <strong id="valor-total">R$ 0,00</strong></p>
+            </div>
+            <button class="btn-pagamento" onclick="mostrarPagamento()">Ir para o Pagamento</button>
+            
+            <div id="formas-pagamento" class="escondido">
+                <h4>Formas de Pagamento Aceitas:</h4>
+                <p>💳 Cartão de Crédito (Até 10x sem juros)</p>
+                <p>💵 Pix (com 5% de desconto)</p>
+                <p>📄 Boleto Bancário</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
